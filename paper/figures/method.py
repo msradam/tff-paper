@@ -112,7 +112,7 @@ arrow(B, (T0, 0.5), (19.6, 0.5)); B.text(19.9, 0.5, "time", va="center", fontsiz
 
 for ext in ("pdf", "png"):
     fig.savefig(HERE / f"method.{ext}", dpi=220); fig2.savefig(HERE / f"exit_loop.{ext}", dpi=220)
-from matplotlib.transforms import Bbox                                 # slides/ shows the two panels apart, without (a)'s legend row
+from matplotlib.transforms import Bbox                                 # the two panels saved apart, without (a)'s legend row
 fig.savefig(HERE / "method_heads_slide.png", dpi=400, bbox_inches=Bbox([[0, 0.02], [FW * AW, 1.33]]))
 fig.savefig(HERE / "method_tickets_slide.png", dpi=400, bbox_inches=Bbox([[FW * (AW + 0.03), 0], [FW, FH]]))
 print("wrote", HERE / "method.pdf", "and exit_loop.pdf")

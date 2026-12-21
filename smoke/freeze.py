@@ -1,4 +1,4 @@
-"""The freeze: one settings file per model size, and the one script that scores the test splits from it (#40).
+"""The freeze: one settings file per model size, and the one script that scores the test splits from it.
 
 `write` collects, for one size, everything that was chosen on development data into freeze/<model>.json: every rule's setting
 under each way of picking it, the gate's weights, the sparse gate's heads, weights and setting, the layers and setting of each simple rule

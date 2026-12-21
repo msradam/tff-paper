@@ -1,4 +1,4 @@
-"""The quick fix on the sparse gate (#66): Table tab:adapt-main's protocol, applied to the few-check gate at its frozen settings.
+"""The quick fix on the sparse gate: the adaptation table's protocol, applied to the few-check gate at its frozen settings.
 
 For each new task, label 20 of its questions with the full model and raise the gate's setting for that task until it agrees on all
 20 (the full model ends the path). 200 draws, the same ones as sims/h3_quickfix_all.py, scored on the rest of the split. The matched

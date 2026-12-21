@@ -1,4 +1,4 @@
-"""Example messages for the talk and the paper's Figure 1(b) (ours, except "refund", which is the example in Kev's model card), run through Kev with the trained exit heads and the tuned learned gate.
+"""Example messages for the paper's method figure (ours, except "refund", which is the example in Kev's model card), run through Kev with the trained exit heads and the tuned learned gate.
 
 Illustrations only, not results: nothing here is timed or scored. The list was fixed before the first run.
 Follows EXIT_MODEL, EXIT_BACKEND, EXIT_DEVICE and EXIT_OUT as exit_heads.py does, and reads what exit_heads.py and gate_rules.py

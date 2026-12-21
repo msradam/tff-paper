@@ -1,4 +1,4 @@
-"""An entropy rule, and two other ways to pick each rule's cutoff (#34). Exploratory: designed after seeing development
+"""An entropy rule, and two other ways to pick each rule's cutoff. Exploratory: designed after seeing development
 results, so it reports intervals and no verdict.
 
 Entropy rule: exit at the first layer, from a minimum layer, whose entropy / log K is at most a cutoff. Its cutoffs are the

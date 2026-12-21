@@ -1,4 +1,4 @@
-"""Two ways to run the exit loop in parallel on one GPU, timed (#58). exit_timing_torch.py runs one request at a time
+"""Two ways to run the exit loop in parallel on one GPU, timed. exit_timing_torch.py runs one request at a time
 on one CUDA stream: a stretch of layers, its exit heads, a host read, the next stretch. This script keeps that loop,
 its exit heads, its rules and their settings, and runs things side by side:
 

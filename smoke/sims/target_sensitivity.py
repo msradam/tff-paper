@@ -1,4 +1,4 @@
-"""How the default setting depends on the tuning target (#23): every rule tuned to 97%, 98% and 99% agreement on the familiar
+"""How the default setting depends on the tuning target: every rule tuned to 97%, 98% and 99% agreement on the familiar
 examples, then scored on the new tasks.
 
 The paper's default is the shallowest setting with at least 99% familiar agreement (at most 4 of the 433 disagree). That

@@ -1,5 +1,5 @@
 #!/bin/bash
-# The exit loop in parallel on one GPU (#58) for one model: exit_timing_parallel.py on the new tasks. K requests at a
+# The exit loop in parallel on one GPU for one model: exit_timing_parallel.py on the new tasks. K requests at a
 # time, each on its own CUDA stream with its own graphs (K = 1, 2, 4, 8), and one request at a time with each
 # stretch's exit heads on a second stream beside the next stretch's layers. It reads the model's folder
 # results/a100/<model>/ as hpc/timing.sbatch does and writes exit_timing_parallel_*.json, .npz and .log there.

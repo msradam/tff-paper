@@ -1,4 +1,4 @@
-"""Every rule of Table 3 in batches (#71): the tables of the issue's results comment, from the run files.
+"""Every rule of Table 3 in batches: the result tables, from the run files.
 
 Reads smoke/results/a100/<size>/cluster/exit_timing_batched_test_new_{rules,entropy}_r{1,2,3}.json (hpc/batched.sbatch
 rules on the course A100: the new-task test requests in batches of 8 and 64 of like length, finished requests leaving

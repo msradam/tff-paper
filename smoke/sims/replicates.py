@@ -1,4 +1,4 @@
-"""The whole pipeline repeated over head seeds and fold splits (#69): how much the headline moves when the exit heads are
+"""The whole pipeline repeated over head seeds and fold splits: how much the headline moves when the exit heads are
 trained again, and how often the left-out test picks the better tuning.
 
 One run is one size. Each replicate trains the serving heads (on every familiar training example) and five sets of fold heads

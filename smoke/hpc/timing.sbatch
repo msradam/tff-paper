@@ -1,5 +1,5 @@
 #!/bin/bash
-# The A100 timing (#8) for one model: exit_timing_torch.py on both development splits, every rule as the eager loop and
+# The A100 timing for one model: exit_timing_torch.py on both development splits, every rule as the eager loop and
 # as CUDA graphs, with blocking checks and with checks copied asynchronously to pinned memory. It reads the model's
 # folder results/a100/<model>/ (exit_heads.pt, exit_heads_preds.npz, gate_rules.json: run hpc/exit_heads.sbatch and
 # hpc/analyze.sbatch for the same MODEL first) and writes exit_timing_a100_*.json, .npz and .log and machine_timing.txt
@@ -27,7 +27,7 @@
 #   sbatch hpc/timing.sbatch reference   # the small sample on transformers' own layers: no fused kernels, no graphs
 #   MODEL=jaredpalmer/kev-4b@v1.0 sbatch hpc/timing.sbatch small     # the same for Kev-4B; MODEL as for exit_heads.sbatch
 #   EXIT_OUT=results sbatch hpc/timing.sbatch small                  # Kev-0.8B with the pilot heads in git: the only
-#                                                                    # folder whose exits compare with the M5 Pro's (=m5pro)
+#                                                                    # folder whose exits compare with an earlier MLX run's (=m5pro)
 # Arguments after the mode go to every exit_timing_torch.py run of the job, e.g. if the graph check stops a run:
 #   sbatch hpc/timing.sbatch full --graphs 0            # no CUDA graph rows
 #   sbatch hpc/timing.sbatch full --padding-flips 3     # accept 3 decisions that padding to a bucket changes
@@ -64,8 +64,8 @@ case $what in
   small)     time_it exit_timing_a100_small --n 30 --sample
              time_it exit_timing_a100_profile_small --profile --n 10 ;;
   profile)   time_it exit_timing_a100_profile --profile ;;
-  gap)       time_it exit_timing_a100_logit_gap --logit-gap 200 --n 200 --sample --splits heldout ;;   # which part of the head makes the graph loop's logits differ (#46)
-  nudge)     time_it exit_timing_a100_logit_nudge --logit-gap 764 --logit-nudge 20 --splits heldout --sparse-gate 1 --few-threshold 1 ;;   # can a difference that small move a rule across 99% (#46)
+  gap)       time_it exit_timing_a100_logit_gap --logit-gap 200 --n 200 --sample --splits heldout ;;   # which part of the head makes the graph loop's logits differ
+  nudge)     time_it exit_timing_a100_logit_nudge --logit-gap 764 --logit-nudge 20 --splits heldout --sparse-gate 1 --few-threshold 1 ;;   # can a difference that small move a rule across 99%
   reference) time_it exit_timing_a100_small_reference --n 30 --sample --fused 0 ;;
   entropy)   extra=(--rules full --eager full --few-entropy 1 --kev-serving 0 --splits heldout --modes blocking --padding-flips 300 ${extra[@]+"${extra[@]}"})
              time_it exit_timing_a100_entropy_small --n 30 --sample
@@ -96,7 +96,7 @@ case $what in
                time_it "exit_timing_a100_${SPLIT_NAME}_merged_r$i" --seed "$i" --merged-head 1; sleep 15
              done ;;
   min_layer) : "${SPLIT_NAME:?name the split, e.g. SPLIT_NAME=test_new}" "${SPLIT_FILE:?and its file}" "${GATE_ZERO:?the 0% setting of the every-layer gate, e.g. GATE_ZERO=0.9915}"
-             hpc/freeze_guard.sh use "$SPLIT_NAME" "$TAG"      # #65: the every-head gate from a minimum layer beside the every-head gate and the sparse gate
+             hpc/freeze_guard.sh use "$SPLIT_NAME" "$TAG"      # the every-head gate from a minimum layer beside the every-head gate and the sparse gate
              extra=(--split-file "$SPLIT_NAME=$SPLIT_FILE" --splits "$SPLIT_NAME" --rules full,learned --eager full --gate-settings "$GATE_ZERO" --sparse-gate 1 --min-layer-gate 1 --kev-serving 0 --padding-flips 300 ${extra[@]+"${extra[@]}"})
              time_it "exit_timing_a100_${SPLIT_NAME}_min_layer_small" --n 30 --sample
              for i in ${SEEDS:-1 2 3}; do time_it "exit_timing_a100_${SPLIT_NAME}_min_layer_r$i" --seed "$i"; sleep 15; done ;;

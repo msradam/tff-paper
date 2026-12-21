@@ -1,4 +1,4 @@
-"""How far one fit of the sparse gate can be trusted, and whether the left-out check predicts failure on new tasks (#62).
+"""How far one fit of the sparse gate can be trusted, and whether the left-out check predicts failure on new tasks.
 
 Refits. Each tuning's gate, at its own frozen layers in freeze/<size>.json, is fit again as sims/recheck.py refits the every-head gate: five
 seeds, ten times the epochs, and to convergence. Each fit's setting is picked again by its tuning's own criterion, on the grid of

@@ -1,4 +1,4 @@
-"""The every-head gate with a minimum layer (#65).
+"""The every-head gate with a minimum layer.
 
 Table 3's every-head gate reads a head after every layer from the first, while the threshold, patience and entropy
 rules wait for a minimum layer. Its setting already comes from the fine grid (step 0.0005) at the no-disagreement

@@ -1,4 +1,4 @@
-"""Gate refit (H3) on transfer-v4 dev, as decided in design notes section 1, "Analysis plan".
+"""Gate refit (H3) on transfer-v4 dev.
 
 Per task, the learned gate is refit on that task's n full-model-labeled questions:
     argmin  sum_global BCE + w * sum_task BCE + (lam / 2) |theta - theta_g|^2
@@ -17,7 +17,7 @@ Each arm is compared with the global gate mixed between two adjacent taus to the
 The refit is also compared head to head with H2 at H2's depth, by sweeping the refit's tau and interpolating.
 
 Reuses the pilot's setup, grid, matched() and refit() by running its code up to "WS = tuple(" (as sims/h3_oracle.py does),
-so nothing is copied; the fine grid and matched() move to gate_rules.py in #3 and this follows them.
+so nothing is copied.
 
 Draws run in forked processes (JOBS=1 for one at a time, the default is every core); the results do not depend on JOBS.
 
@@ -25,7 +25,7 @@ Run from smoke/:
     uv run --project ext/kev --extra mlx python sims/h3_refit.py 20 200 > results/h3/refit_n20_w3-10-30.out
 Add "six" as a third argument to use only the six tasks with at least 80 questions (the label budget of 50 needs them;
 the other five have 32 to 40 questions), which writes refit_n{N}_six.npz. Its draws differ from the all-task run's.
-The w grid is {3, 10, 30}, decided in the design notes before any results, and the file name carries it as a suffix, such as
+The w grid is {3, 10, 30}, decided before any results, and the file name carries it as a suffix, such as
 refit_n20_w3-10-30.npz. WS=1,3,10,30 reruns the exploratory grid widened after the dev results, written without the suffix.
 Writes results/h3/refit_n{N}.npz: per-draw, per-task sums on the scored questions (agree, depth, correct) for every arm and for
 its matched global gate, the w chosen per draw and task, and per-question differences from the shared setting for the LOTO arm (dq_*) and the quick fix (dq_*_H2), NaN on labeled rows.

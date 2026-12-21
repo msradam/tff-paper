@@ -1,4 +1,4 @@
-"""Checks only after the attention layers (#36).
+"""Checks only after the attention layers.
 
 Kev's base repeats three Gated DeltaNet layers and one full-attention layer, so the attention layers are 4, 8, 12, ... (1-based;
 exit_heads.py's full_attn, exit_timing_torch.py's attention_layers). Two questions, offline, on the development splits:

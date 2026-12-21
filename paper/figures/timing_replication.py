@@ -1,4 +1,4 @@
-"""Compare a replication of the A100 timing runs with the committed ones, row by row (#37).
+"""Compare a replication of the A100 timing runs with the committed ones, row by row.
 The committed runs are smoke/results/a100/<size>/exit_timing_a100*_r?.json; the replication's are the same files in a
 folder inside it (default cluster/). For each row of the paper's timing tables it prints the time, the speedup over the
 full pass run as one CUDA graph and the agreement on the new tasks, from both, and marks a speedup that moves by more

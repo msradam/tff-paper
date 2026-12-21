@@ -1,4 +1,4 @@
-"""hpc/adapt.sbatch on a Mac in about three minutes, with no model and no real results.
+"""hpc/adapt.sbatch on a laptop in about three minutes, with no model and no real results.
 
 Writes made-up results for a model of any depth to a temporary folder laid out like smoke/ (per-layer answers, exit heads and
 a hidden-state cache shaped like exit_heads.py's, and a new-task dev file shaped like transfer-v4's), tunes the rules on them
@@ -10,7 +10,7 @@ It then runs the job again with SPLIT=devcheck (the development questions under 
 writes matches the development run's. Run from smoke/ before a change to the sims or to adapt.sbatch costs GPU hours:
     uv run --project ext/kev --extra mlx python hpc/adapt_dryrun.py        # 32 layers, as Kev-4B and Kev-9B
     uv run --project ext/kev --extra mlx python hpc/adapt_dryrun.py 24     # any other depth
-H4_DEVICE=mps runs the head retraining on the Mac's GPU, the nearest test of the job's H4_DEVICE=cuda.
+H4_DEVICE=mps runs the head retraining on an Apple-silicon GPU, the nearest test of the job's H4_DEVICE=cuda.
 """
 import json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
@@ -83,7 +83,7 @@ def main():
         root = Path(tmp).resolve()
         made_up(root, "results/a100/made-up", L)
         env = os.environ | {"MODEL": "nobody/made-up@v0", "SMALL": "1", "DRAWS": DRAWS, "RUNNER": "", "SLURM_SUBMIT_DIR": str(root),
-                            "H4_DEVICE": os.environ.get("H4_DEVICE", "cpu"),      # H4_DEVICE=mps tries the GPU path on a Mac
+                            "H4_DEVICE": os.environ.get("H4_DEVICE", "cpu"),      # H4_DEVICE=mps tries the GPU path on Apple silicon
                             "JOBS": os.environ.get("JOBS", "2"),                # h3_refit.py's worker processes
                             "PATH": f"{Path(sys.executable).parent}:{os.environ['PATH']}"}   # the job's `python` is this one
         subprocess.run([sys.executable, "gate_rules.py"], cwd=root, check=True, stdout=subprocess.DEVNULL,

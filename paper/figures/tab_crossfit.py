@@ -1,5 +1,5 @@
 """The appendix's table of the second plan on the outside panel (tab:crossfit): each few-check rule's setting chosen on
-other outside areas, or datasets, and applied to the part left out (issue 53; the plan was posted before it ran). From
+other outside areas, or datasets, and applied to the part left out (the plan was posted before it ran). From
 smoke/results/a100/<size>/breadth_dev_crossfit.json and breadth_dev_parts.json, which smoke/breadth.py writes. Reads
 results only; prints the numbers the appendix quotes. Run from the repo root:
     python paper/figures/tab_crossfit.py"""

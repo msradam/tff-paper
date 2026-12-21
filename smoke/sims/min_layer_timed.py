@@ -1,4 +1,4 @@
-"""The min-layer gate timed on the test split (#65 step 2), beside the every-head gate and the sparse gate in the same runs.
+"""The min-layer gate timed on the test split, beside the every-head gate and the sparse gate in the same runs.
 
 Reads smoke/results/a100/<size>/cluster/exit_timing_a100_test_new_min_layer_r{1,2,3}.json (hpc/timing.sbatch min_layer
 on the course A100) and prints, for each rule, the speedup over the full pass as one CUDA graph timed in the same run

@@ -1,4 +1,4 @@
-"""The frozen rules on tasks from other sources: Kev's breadth-v1 panel, in parts (issue #53, where the plan was posted
+"""The frozen rules on tasks from other sources: Kev's breadth-v1 panel, in parts (the plan was posted
 before any result).
 
 Nothing is fit here. freeze.py score applies freeze/<model>.json to the scored panel and writes the counts. This file applies
@@ -34,9 +34,9 @@ NAME = "breadth_dev"
 INDEX = Path(__file__).parent / "results" / f"{NAME}_index.json"
 COLUMNS = ("id", "question", "dataset", "area", "type", "group", "fits", "state_tokens", "row_tokens")
 TARGET, RESAMPLES, SEED = 0.99, 10_000, 0
-# issue #53: the few-check gate with familiar tuning (the talk's main rule) and with left-out tuning, and entropy on the gate's layers
+# the plan: the few-check gate with familiar tuning and with left-out tuning, and entropy on the gate's layers
 PRIMARY = ("sparse_gate/learned", "learned, unseen tasks", "entropy, gate's heads")
-PICK = {"kev-0.8b": "sparse_gate/learned", "kev-4b": "sparse_gate/learned", "kev-9b": "learned, unseen tasks"}   # Q&A 36: left-out tuning where the warning fires
+PICK = {"kev-0.8b": "sparse_gate/learned", "kev-4b": "sparse_gate/learned", "kev-9b": "learned, unseen tasks"}   # left-out tuning where the rehearsal fails
 
 
 def index(path):
@@ -167,7 +167,7 @@ MATCHED = {"gate, familiar tuning": ("sparse_gate", None, "sparse_gate/learned")
 
 
 def matched(out_dir):
-    """Not in the plan of issue #53, and after its results were read: each few-check rule along its whole range of settings on
+    """Not in the plan, and after its results were read: each few-check rule along its whole range of settings on
     the panel, with its layers and weights frozen. It asks whether a rule that held did so by a better score or by a stricter
     setting. Every setting but the frozen one is picked on the panel itself, so these are readings in hindsight, not tests."""
     import gate_rules as g
@@ -223,7 +223,7 @@ def choose(dis, limit):
 
 
 def crossfit(out_dir):
-    """The second plan of issue #53, posted after the first results and before this ran: each few-check rule's setting is
+    """The second plan, posted after the first results and before this ran: each few-check rule's setting is
     chosen on the panel's other areas and applied to the area left out, with its layers and weights frozen. So every
     question is scored once, with a setting that never saw its area. Nothing is fit and no forward pass is run."""
     import gate_rules as g
@@ -454,7 +454,7 @@ PLANNED = {"sparse_gate/learned": "the few-check gate, familiar tuning", "learne
 
 
 def report():
-    """Every table the plan of issue #53 promised, for the three sizes, in results/a100/breadth_dev.md. It reads each size's
+    """Every table the plan promised, for the three sizes, in results/a100/breadth_dev.md. It reads each size's
     parts file (and the matched file, which is not in the plan) and computes nothing new."""
     res = Path(__file__).parent / "results" / "a100"
     P = {m: json.loads((res / m / f"{NAME}_parts.json").read_text()) for m in SIZES}

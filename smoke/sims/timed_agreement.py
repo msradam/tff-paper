@@ -1,4 +1,4 @@
-"""Speed and agreement from the same timed run, on the 764 new-task test requests (#67).
+"""Speed and agreement from the same timed run, on the 764 new-task test requests.
 
 Reads the course A100's timing runs of the test split, which keep every request's answer, exit and time
 (smoke/results/a100/<size>/cluster/exit_timing_a100_test_new{,_plain,_merged,_entropy}_r{1,2,3}.{json,npz}), and for each

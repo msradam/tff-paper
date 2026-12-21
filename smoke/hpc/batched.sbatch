@@ -1,5 +1,5 @@
 #!/bin/bash
-# Early exit in a batch (#45) for one model: exit_timing_batched.py on the new tasks, at batch sizes 4, 16 and 64, each
+# Early exit in a batch for one model: exit_timing_batched.py on the new tasks, at batch sizes 4, 16 and 64, each
 # rule exiting by waiting for the whole batch and by dropping the rows that exit, as the eager loop and as CUDA graphs.
 # It reads the model's folder results/a100/<model>/ as hpc/timing.sbatch does and writes exit_timing_batched_*.json and
 # .log there.
@@ -11,9 +11,9 @@
 #   MODEL=jaredpalmer/kev-4b@v1.0 sbatch hpc/batched.sbatch small
 #   BATCH=8 sbatch hpc/batched.sbatch one                  # one more batch size, three runs, in files of their own
 #                                                          # (exit_timing_batched_b8_r1.json ...): batches of 8, to set beside
-#                                                          # 8 requests on 8 streams (hpc/parallel.sbatch, #58)
+#                                                          # 8 requests on 8 streams (hpc/parallel.sbatch)
 #   SPLIT_NAME=test_new SPLIT_FILE=ext/kev/evals/v4/transfer-v4/test.jsonl GATE_ZERO=0.9915 sbatch hpc/batched.sbatch rules
-#                                        # #71: the full pass, the every-head gate at GATE_ZERO (0.9915, 0.986, 0.985), the sparse gate
+#                                        # the full pass, the every-head gate at GATE_ZERO (0.9915, 0.986, 0.985), the sparse gate
 #                                        # (UNSEEN=1 adds the gate tuned with tasks left out, Kev-9B's pick), the threshold with few
 #                                        # layers, then entropy at the gate's layers in a run of its own; batches of 8 and 64 with
 #                                        # finished requests leaving, graphs, capture time, memory and energy; three seeds
@@ -54,7 +54,7 @@ case $what in
          run_it "exit_timing_batched${S}_mixed_r1" --seed 1 --group mixed ;;
   one)   for i in ${SEEDS:-1 2 3}; do run_it "exit_timing_batched${S}_b${BATCH:?set BATCH}_r$i" --seed "$i" --batch-sizes "$BATCH"; sleep 30; done ;;
   rules) : "${SPLIT_NAME:?name the split, e.g. SPLIT_NAME=test_new}" "${SPLIT_FILE:?and its file}" "${GATE_ZERO:?the every-head gate setting with no familiar disagreement, e.g. GATE_ZERO=0.9915}"
-         hpc/freeze_guard.sh use "$SPLIT_NAME" "$TAG"        # #71: every rule of Table 3 in batches of 8 and 64, finished requests leaving,
+         hpc/freeze_guard.sh use "$SPLIT_NAME" "$TAG"        # every rule of Table 3 in batches of 8 and 64, finished requests leaving,
          split=(--split "$SPLIT_NAME" --split-file "$SPLIT_NAME=$SPLIT_FILE" --batch-sizes "${BATCHES:-8,64}" --ways drop --eager 0 --kev-serving 0 --energy-seconds "${ENERGY_S:-5}")
          for i in ${SEEDS:-1 2 3}; do                         # with each rule's graphs, capture time and memory, and energy per request
            run_it "exit_timing_batched${S}_${SPLIT_NAME}_rules_r$i" "${split[@]}" --seed "$i" --rules full,learned --gate-settings "$GATE_ZERO" \

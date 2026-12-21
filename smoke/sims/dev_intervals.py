@@ -1,4 +1,4 @@
-"""Intervals for the five declared comparisons, on the new tasks' development or test split (04-setup "Statistics", 6.2, appendix "Targets and statistics").
+"""Intervals for the five declared comparisons, on the new tasks' development or test split (the paper's Section 6.1 and Appendix D).
 
   1. the learned gate against fixed layer 16, in agreement, on the 764 new-task questions (the tuned settings from gate_rules.json;
      per-question exits come from gate_rules.py, not a sim);

@@ -1,6 +1,6 @@
-"""Quick fix on all four rules (#22), on transfer-v4 dev, offline on the saved per-layer outputs.
+"""Quick fix on all four rules, on transfer-v4 dev, offline on the saved per-layer outputs.
 
-The quick fix (the proposal's H2): when a new task arrives, label n of its questions with the full model and make the rule
+The quick fix (H2 in the code): when a new task arrives, label n of its questions with the full model and make the rule
 stricter for that task until it agrees on all n. Here every rule gets one nested tightening path, fixed on the familiar split
 before any new-task label is used and starting at the rule's frozen setting (tuned to 99% on familiar, gate_rules.json):
   fixed       layer 16, 17, ..., 23, then the full model

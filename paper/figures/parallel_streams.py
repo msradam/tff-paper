@@ -1,19 +1,19 @@
-"""The exit loop in parallel on one GPU (#58): K requests at a time on K CUDA streams, and the exit heads on a second
+"""The exit loop in parallel on one GPU: K requests at a time on K CUDA streams, and the exit heads on a second
 stream beside the layers. Both were timed on the third machine by smoke/exit_timing_parallel.py (hpc/parallel.sbatch
 full: three runs per size, seeds 1 to 3, the 764 new-task development requests), which writes
 cluster/exit_timing_parallel_r?.json.
 
-This prints every part the plan on #58 promised, from those files:
+This prints every part the plan promised, from those files:
 - streams: requests per second for each rule at each K with one worker thread per stream, that rate over one stream and
   over the full pass at the same K, and a request's own time; the same streams driven by one host thread; the full pass
   with its check waited for through a CUDA event;
 - beside them, batches of the same size from exit_timing_batched.py on the same machine and requests
-  (cluster/exit_timing_batched_r?.json for batches of 4, #45; cluster/exit_timing_batched_b8_r?.json for batches of 8);
+  (cluster/exit_timing_batched_r?.json for batches of 4; cluster/exit_timing_batched_b8_r?.json for batches of 8);
 - side heads: time to the answer, time until the GPU is idle and requests per second back to back, beside the same rule
   with its heads in the stretch's own graph, blocking and pipelined;
 - the checks each run made before the clock, and the numbers the plan named as primary, with the spread of the runs.
 
-Two additions to the plan, posted on #58 after those results and before any timing of them, follow in the same file:
+Two additions to the plan, posted after those results and before any timing of them, follow in the same file:
 - streams and side heads together (hpc/parallel.sbatch together -> cluster/exit_timing_parallel_together_r?.json): K
   requests in flight, each as the blocking loop, the pipelined loop and the side loop;
 - the same stream and side-head tables on the new-task test requests (hpc/parallel.sbatch split ->

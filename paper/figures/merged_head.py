@@ -1,4 +1,4 @@
-"""The exit head merged into fewer kernels, on two machines, and the layer search at its cheaper check (Q&A 61).
+"""The exit head merged into fewer kernels, on two machines, and the layer search at its cheaper check.
 exit_timing_torch.py --merged-head 1 folds the norm's gain, the biases and the scale into the head's weights and leaves
 the softmax and the max to the host: 9 or 10 kernels where the head launched 24.
 

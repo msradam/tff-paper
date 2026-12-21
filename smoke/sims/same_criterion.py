@@ -1,4 +1,4 @@
-"""The sparse gate's criterion given to the two simple confidence rules, so Q3 compares rules picked the same way.
+"""The sparse gate's criterion given to the two simple confidence rules, so the main comparison uses rules picked the same way.
 
 For each first layer m, a rule's setting is the loosest before the first familiar example that disagrees (walking from
 strict); m is the one with the lowest predicted familiar time, as sparse_gate.py picks its heads. A rule runs one head per

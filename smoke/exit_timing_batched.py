@@ -1,4 +1,4 @@
-"""Early exit in a batch, timed on the GPU (#45). exit_timing_torch.py times one request at a time; a server batches
+"""Early exit in a batch, timed on the GPU. exit_timing_torch.py times one request at a time; a server batches
 requests, and the rows of a batch want to stop at different layers. This script times two ways to exit in a batch,
 for the rules and settings of exit_timing_torch.py and with the same exit heads:
 

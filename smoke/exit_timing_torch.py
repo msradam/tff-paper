@@ -1,5 +1,5 @@
 """A100 latency of the exit loop with its checks included: exit_timing.py's measurement in PyTorch on Kev's CUDA path
-(bf16, the fused Triton kernels when flash-linear-attention is installed), batch 1, on the development questions (#8).
+(bf16, the fused Triton kernels when flash-linear-attention is installed), batch 1, on the development questions.
 
 One run reads one folder. The model is EXIT_MODEL (a Hub id and revision, as exit_heads.py reads it; default Kev-0.8B at the
 pilot revision) and every input comes from EXIT_OUT (default results/): the heads exit_heads.py trained there
@@ -12,7 +12,7 @@ input file's sha256.
 The loop is transformers' Qwen3_5TextModel.forward unrolled: the same embedding, masks and rotary positions, then one
 decoder layer at a time, with the exit head (fp32, on the GPU) read at the layers a rule can use. A rule is a list of
 stretches of layers (Rule.steps): the loop queues a stretch with its heads, the host reads them, and the rule decides.
-The default configurations are those of #8: the full model, the full model with a check after every layer, the tuned
+The default configurations are the full model, the full model with a check after every layer, the tuned
 fixed layer, the threshold and the learned gate. A family with no setting in gate_rules.json (it never reached 99% on
 familiar tasks) is not timed, and the output says so.
 
@@ -48,7 +48,7 @@ the per-question ratios. A question too long for Kev's graphed passes (kev.cuda_
 every configuration before any timing, and the output lists it.
 
 Every exit layer is compared with the offline simulation on the folder's exit_heads_preds.npz and, when the folder holds
-them and a run covers the whole split, with the M5 Pro's exits in exit_timing_m5pro_r1.npz (only results/ does: those
+them and a run covers the whole split, with an earlier MLX run's exits in exit_timing_m5pro_r1.npz (only results/ does: those
 exits belong to the pilot heads). Before timing, the unrolled loop is checked against the model's own forward pass, and
 the loop's decisions against the offline simulation on made-up answers (self_check, no model).
 
@@ -69,12 +69,12 @@ eager pass's time goes (profile()): the host time spent issuing kernels against 
 empty host round trip, Kev's graph replay of the same questions, and the same pass replayed as one CUDA graph and as one
 graph per layer. Its last line answers whether the eager loop is limited by kernel launches or by GPU compute.
 
-Run from this directory (on the A100: sbatch hpc/timing.sbatch, see docs/running-the-code.md):
+Run from this directory (on the A100: sbatch hpc/timing.sbatch, see the README):
     python exit_timing_torch.py --n 30 --sample --out exit_timing_a100_small.json     # a small sample first
     python exit_timing_torch.py --profile                                             # -> exit_timing_a100_profile.json
     python exit_timing_torch.py --seed 1 --out exit_timing_a100_r1.json               # every question of both splits
     EXIT_MODEL=jaredpalmer/kev-4b@v1.0 EXIT_OUT=results/a100/kev-4b python exit_timing_torch.py --n 30 --sample
-It also runs on a Mac (--device mps or cpu, the reference DeltaNet kernels): slow, and only good for checking the exits.
+It also runs without CUDA (--device mps or cpu, the reference DeltaNet kernels): slow, and only good for checking the exits.
 """
 import argparse, datetime, gc, hashlib, json, math, os, platform, subprocess, sys, time
 from pathlib import Path
@@ -512,7 +512,7 @@ def trace(ex, q, steps, options):
     return out
 
 
-NUDGES = (0.0025, 0.005)                                          # the sizes of the graph loop's logit difference from the eager loop's (#46)
+NUDGES = (0.0025, 0.005)                                          # the sizes of the graph loop's logit difference from the eager loop's
 
 
 def nudged(logits, rules, L, draws, sizes=NUDGES, seed=0):
@@ -544,7 +544,7 @@ def nudged(logits, rules, L, draws, sizes=NUDGES, seed=0):
 
 @torch.inference_mode()
 def logit_gap_parts(eager, segs, qs, rules, L, draws=0):
-    """Where the graph loop's logits leave the eager loop's on the same padded row (#46). The layers run the same
+    """Where the graph loop's logits leave the eager loop's on the same padded row. The layers run the same
     kernels on the same shapes in both, and the head does not: a graph's head scores as many options as the longest
     question has, the eager head only the question's own. So per layer, on the padded row and with eager kernels only:
     - the hidden states the graph loop hands on against the eager loop's (the layers);
@@ -602,7 +602,7 @@ def check_graphs(eager, segs, qs, rules, L):
     for q in qs:
         k = len(q.idx) - 1
         ref = {"padded": trace(eager, q.padded, every, k), "unpadded": trace(eager, q, every, k)}
-        again = trace(eager, q.padded, every, k)                 # the eager loop a second time on the same padded row: 0 if its kernels repeat exactly (#46)
+        again = trace(eager, q.padded, every, k)                 # the eager loop a second time on the same padded row: 0 if its kernels repeat exactly
         gap["eager_twice"] = max(gap["eager_twice"], float(torch.stack([(z - ref["padded"][l][0]).abs().max() for l, (z, _) in again.items()]).max()))
         for r in rules:
             got = trace(segs, q, r.steps, k)

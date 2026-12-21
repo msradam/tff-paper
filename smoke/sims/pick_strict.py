@@ -1,4 +1,4 @@
-"""Pick the gate's setting from tasks the gate has not seen (#39).
+"""Pick the gate's setting from tasks the gate has not seen.
 
 Every procedure the paper tried picks the setting on the 433 familiar examples, and on Kev-4B and Kev-9B the familiar examples
 run out of disagreements before the new tasks do. Here the setting comes from leaving whole tasks out:
@@ -19,7 +19,7 @@ run out of disagreements before the new tasks do. Here the setting comes from le
 
 Fixed before the new tasks were scored: the group size (one task), the share (95%, and 100% as a second reading), the grid, the
 99% criterion, the seed, and what counts as holding up: agreement of at least 99% on the new tasks at the size, so at most 7
-disagreements of 764, while still exiting early ("never exits early" does not count). The author had seen the earlier procedures fail on the new tasks (the table in #39) when designing this one.
+disagreements of 764, while still exiting early ("never exits early" does not count). The author had seen the earlier procedures fail on the new tasks when designing this one.
 Nothing below was changed after the first run on the new tasks.
 
 Run from smoke/, once per size; it reads the development splits and writes pick_strict.json and prints the same numbers:

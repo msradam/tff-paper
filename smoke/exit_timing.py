@@ -1,4 +1,4 @@
-"""M5 latency of each exit rule with its checks included: the exit head, the rule and a host sync at every layer where
+"""MLX latency (Apple silicon) of each exit rule with its checks included: the exit head, the rule and a host sync at every layer where
 the rule can fire, on real questions, batch 1.
 
 Kev's MLX backend runs its pointer head in PyTorch on the CPU, which would add a GPU-to-CPU copy to every check, so the
@@ -126,7 +126,7 @@ def main():
                 return l, arg[-1]
 
     def run_pipelined(q, rule):
-        """Like run(), but layer l+1 is queued before the host reads layer l's head (probes/p4_pipeline.py)."""
+        """Like run(), but layer l+1 is queued before the host reads layer l's head."""
         if rule.name == "full" or rule.name.startswith("fixed"):
             return run(q, rule)                                 # its exit layer is known in advance: nothing to hide
         ids, idx = q

@@ -1,4 +1,4 @@
-"""Each rule's disagreements with the full model, split by who gives the correct answer (#4).
+"""Each rule's disagreements with the full model, split by who gives the correct answer.
 
 For the five rules of Table 1 at their default settings (gate_rules.json; the entropy rule's from entropy_cutoffs.json), on
 one split's examples: how many exits disagree with the full model, and of those, how many have the exit alone correct, the

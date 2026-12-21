@@ -14,7 +14,7 @@
 # SPLIT=test_new FILE=ext/kev/evals/v4/transfer-v4/test.jsonl scores the test split's adaptation instead, once it has been scored
 # (hpc/score.sbatch) at the freeze; SPLIT=devcheck FILE=...development.jsonl is the dry run. Result files then carry _{SPLIT}.
 # DRAWS sets another number of draws. On a machine with no Slurm (hpc/setup_pod.sh): SLURM_SUBMIT_DIR=$PWD bash hpc/adapt.sbatch
-# To test this file on a Mac with made-up results: hpc/adapt_dryrun.py.
+# To test this file on a laptop with made-up results: hpc/adapt_dryrun.py.
 #SBATCH --account=csci_ga_3033-2026fa
 #SBATCH --partition=c12m85-a100-1
 #SBATCH --gres=gpu:1
@@ -28,7 +28,7 @@ cd "${SLURM_SUBMIT_DIR:-.}"
 MODEL=${MODEL:-}
 TAG=$(basename "${MODEL%@*}"); TAG=${TAG:-kev-0.8b}
 RUN=results/a100/$TAG
-py() { ${RUNNER-hpc/run.sh} python "$@"; }                      # RUNNER= runs outside the container (the dry run on a Mac)
+py() { ${RUNNER-hpc/run.sh} python "$@"; }                      # RUNNER= runs outside the container (the dry run on a laptop)
 
 for f in exit_heads_preds.npz exit_heads.pt gate_rules.json; do
   [ -f "$RUN/$f" ] || { echo "$RUN/$f is missing: run hpc/exit_heads.sbatch, then hpc/analyze.sbatch, with this MODEL first"; exit 1; }

@@ -1,6 +1,6 @@
 """Trained exit heads: does a copy of Kev's pointer head, self-distilled at each layer, beat the zero-training readout?
 
-Caches the final-normed hidden states at the <decide> and option-closing tokens after every layer (MLX on the M5 GPU),
+Caches the final-normed hidden states at the <decide> and option-closing tokens after every layer (MLX on Apple silicon by default),
 trains one head per layer on Kev's own trained-source rows (decision-v7 calibration plus 70% of development) with a KL
 loss against the final layer, then compares exits on the other 30% of development (familiar) and on transfer-v4
 development (held out). The 70/30 split is by question group (`_meta.group_id`), so contrastive and composition
@@ -20,13 +20,13 @@ for Kev-0.8B, 0.54 GB for Kev-4B (32 layers of 2,560) and 0.86 GB for Kev-9B (32
 Score another split with the saved heads (the test splits, once, at the freeze):
     uv run --project ext/kev --extra mlx python exit_heads.py --score NAME path/to/split.jsonl   # -> results/exit_heads_NAME.npz
 
-Other models and the GPU runs (hpc/) set these; unset, the run is the MLX one every pilot number came from:
+Other models and the GPU runs (hpc/) set these; unset, the run is the MLX one of the early Kev-0.8B pilot:
     EXIT_MODEL    Hub id and revision, e.g. jaredpalmer/kev-4b@v1.0 (default: Kev-0.8B at the pilot revision)
     EXIT_BACKEND  mlx (default) or torch (PyTorch, Kev's reference path; the one the A100 runs)
     EXIT_DEVICE   mps (default), cuda or cpu
     EXIT_OUT      folder for every output (default: results/)
     EXIT_LIMIT    keep the first N questions of each split, for a quick check of a new setup
-Test the torch path on a Mac before spending GPU hours:
+Test the torch path on a laptop before spending GPU hours:
     EXIT_BACKEND=torch EXIT_LIMIT=20 EXIT_OUT=results/torch_check uv run --project ext/kev --extra mlx python exit_heads.py
 """
 import copy, json, os, random, sys, time
@@ -141,7 +141,7 @@ def head_on_cpu(m):
 
 
 def cache_mlx(rows, tok, m):
-    """The MLX cache (the pilot runs on the M5)."""
+    """The MLX cache (the early pilot, on Apple silicon)."""
     import mlx.core as mx
     from mlx_lm.models.base import create_attention_mask, create_ssm_mask
     from kev.api import SystemOneRequest, to_record

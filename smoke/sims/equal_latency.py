@@ -1,4 +1,4 @@
-"""The rules compared at equal milliseconds, and the cost model checked against every timed row (#38).
+"""The rules compared at equal milliseconds, and the cost model checked against every timed row.
 
 The cost model is sparse_gate.py's: a request's time is (layers run) x (cost of a layer) + (heads run) x (cost of a check),
 with both costs taken as sparse_gate.costs() takes them from the size's main timing runs (exit_timing_a100_r?.json): a layer

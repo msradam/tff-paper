@@ -1,4 +1,4 @@
-"""Tables for the #58 follow-ups: the merged exit head with K requests on K streams, and K processes
+"""Tables for two follow-ups to the parallel runs: the merged exit head with K requests on K streams, and K processes
 on one GPU with and without CUDA MPS. Reads the run files in smoke/results/a100/<size>/cluster/.
 
   uv run python smoke/sims/parallel_extras_table.py            # print every table
