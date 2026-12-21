@@ -4,7 +4,7 @@ Code for the report by Adam Munawar Rahman, Tomer Ben-Yaakov, Prajanya Gupta and
 
 Kev is an open family of decision models: language models that score a list of options in one forward pass. The report adds a small exit head after each layer and a learned exit rule, the sparse gate, that checks at only a few layers chosen by measured cost. Serving one request at a time on an Nvidia A100, the sparse gate is 1.18x, 1.59x and 1.69x as fast as the full model on Kev-0.8B, 4B and 9B, and gives the full model's answer on at least 99.2% of examples from tasks Kev was never trained on.
 
-The scripts here trained the heads, tuned and timed the rules, ran the analyses and drew the figures. The repository has no model weights, datasets or saved results. The models and the data splits come from Kev's own repository.
+The scripts here trained the heads, tuned and timed the rules, ran the analyses and drew the figures. The repository has no model weights, datasets or saved results: the models and the data splits come from Kev's own repository.
 
 ## Where each result comes from
 
@@ -60,9 +60,9 @@ MODEL=jaredpalmer/kev-4b@v1.0 bash hpc/timing.sbatch full    # three timed runs 
 EXIT_OUT=results/a100/kev-4b hpc/run.sh python sims/sparse_gate.py > results/a100/kev-4b/sparse_gate.out
 ```
 
-The job scripts also run under Slurm with `sbatch` in place of `bash`; `hpc/setup_env.sh` builds the environment there. Each script's header or docstring lists its arguments and the files it reads and writes. Results go under `smoke/results/a100/<model>/`. The analyses in `sims/` load no model: they read the saved per-layer answers named by `EXIT_OUT`.
+The job scripts also run under Slurm with `sbatch` in place of `bash`; `hpc/setup_env.sh` builds the environment there. Each script's header or docstring lists its arguments and the files it reads and writes. Results go under `smoke/results/a100/<model>/`. The analyses in `sims/` load no model. They read the saved per-layer answers in the folder `EXIT_OUT` names.
 
-Rerunning retrains the exit heads, so agreement counts can differ from the report's by a few examples. The report gives the spread over five head seeds per size in Appendix D.
+Rerunning retrains the exit heads, so agreement counts can differ from the report's by a few examples (Appendix D of the report gives the spread over five head seeds per size).
 
 ## Test splits
 
