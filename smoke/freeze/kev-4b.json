@@ -1,0 +1,384 @@
+{
+ "model": "kev-4b",
+ "layers": 32,
+ "seeds": {
+  "gate_fit": 0,
+  "bootstrap": 0,
+  "adaptation_draws": 0
+ },
+ "exit_heads": {
+  "file": "exit_heads.pt",
+  "sha256": "25cd00a43b45048277130f97dc5376606a1640b8b46817f470b77596f235ada0"
+ },
+ "gate": {
+  "weights": [
+   1.7497615814208984,
+   0.4927769601345062,
+   0.4363183379173279,
+   -0.5192041993141174,
+   0.21335187554359436,
+   1.4237651824951172,
+   0.006684590131044388,
+   1.3391878604888916,
+   -2.303255796432495,
+   -2.174001932144165,
+   -1.6741408109664917,
+   -1.65777587890625,
+   -2.0182230472564697,
+   -1.7522188425064087,
+   -2.2734129428863525,
+   -1.7819563150405884,
+   -1.5272761583328247,
+   -1.6986610889434814,
+   -1.5566127300262451,
+   -1.2762820720672607,
+   -0.9332509636878967,
+   -0.28630977869033813,
+   -0.2975946366786957,
+   0.1936313658952713,
+   0.08426295965909958,
+   0.7849015593528748,
+   0.7366979718208313,
+   0.07371895760297775,
+   0.8615280389785767,
+   0.8424102067947388,
+   0.6012043356895447,
+   0.8216428756713867,
+   0.9926846027374268,
+   1.1843878030776978,
+   0.8246604204177856,
+   0.813734233379364,
+   0.8556084036827087,
+   1.1036434173583984,
+   0.8239895701408386,
+   0.07663346081972122
+  ],
+  "bias": -0.6719697117805481
+ },
+ "sparse_gate": {
+  "heads": [
+   17,
+   19
+  ],
+  "setting": 0.9825,
+  "weights": [
+   1.0212926864624023,
+   1.0952080488204956,
+   0.6853072047233582,
+   -0.0468280166387558,
+   0.05893761292099953,
+   0.2501929998397827,
+   0.9354568719863892,
+   1.5181246995925903,
+   -0.7310826778411865,
+   0.23777028918266296,
+   -0.09112066775560379
+  ],
+  "bias": -0.3446177840232849
+ },
+ "simple_rules": {
+  "threshold, own heads": {
+   "family": "threshold",
+   "heads": [
+    19,
+    22,
+    25,
+    29
+   ],
+   "setting": 0.5945
+  },
+  "threshold, gate's heads": {
+   "family": "threshold",
+   "heads": [
+    17,
+    19
+   ],
+   "setting": 0.949
+  },
+  "entropy, own heads": {
+   "family": "entropy",
+   "heads": [
+    18,
+    19,
+    24,
+    26
+   ],
+   "setting": 0.2790891190636267
+  },
+  "entropy, gate's heads": {
+   "family": "entropy",
+   "heads": [
+    17,
+    19
+   ],
+   "setting": 0.1313804922741741
+  },
+  "threshold, every layer": {
+   "family": "threshold",
+   "heads": [
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ],
+   "setting": 0.803
+  },
+  "entropy, every layer": {
+   "family": "entropy",
+   "heads": [
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ],
+   "setting": 0.24678600874580336
+  },
+  "threshold, attention layers": {
+   "family": "threshold",
+   "heads": [
+    20,
+    24,
+    28
+   ],
+   "setting": 0.7
+  }
+ },
+ "unseen_rules": {
+  "learned, unseen tasks": {
+   "family": "learned",
+   "heads": [
+    17,
+    18,
+    21
+   ],
+   "setting": 0.965,
+   "weights": [
+    1.1157588958740234,
+    0.9417049288749695,
+    0.5243064165115356,
+    0.058532215654850006,
+    0.1957547962665558,
+    0.49392184615135193,
+    0.6836125254631042,
+    1.787018895149231,
+    -1.1709800958633423,
+    -0.38655513525009155,
+    0.008122180588543415,
+    -0.05674353986978531
+   ],
+   "bias": -0.7752339243888855
+  },
+  "threshold, unseen tasks": {
+   "family": "threshold",
+   "heads": [
+    17,
+    18,
+    20,
+    21,
+    23,
+    24,
+    28
+   ],
+   "setting": 0.9135
+  },
+  "entropy, unseen tasks": {
+   "family": "entropy",
+   "heads": [
+    17,
+    18,
+    20,
+    24,
+    25
+   ],
+   "setting": 0.1842648101372089
+  }
+ },
+ "settings": [
+  {
+   "name": "default",
+   "family": "fixed",
+   "setting": 19
+  },
+  {
+   "name": "default",
+   "family": "threshold",
+   "setting": [
+    0.7,
+    17
+   ]
+  },
+  {
+   "name": "default",
+   "family": "patience",
+   "setting": [
+    6,
+    12
+   ]
+  },
+  {
+   "name": "default",
+   "family": "entropy",
+   "setting": [
+    0.19439171254634857,
+    16
+   ]
+  },
+  {
+   "name": "default",
+   "family": "learned",
+   "setting": 0.98
+  },
+  {
+   "name": "crc",
+   "family": "fixed",
+   "setting": null
+  },
+  {
+   "name": "crc",
+   "family": "threshold",
+   "setting": null
+  },
+  {
+   "name": "crc",
+   "family": "patience",
+   "setting": null
+  },
+  {
+   "name": "crc",
+   "family": "entropy",
+   "setting": null
+  },
+  {
+   "name": "crc",
+   "family": "learned",
+   "setting": 0.995
+  },
+  {
+   "name": "crc_question",
+   "family": "fixed",
+   "setting": null
+  },
+  {
+   "name": "crc_question",
+   "family": "threshold",
+   "setting": null
+  },
+  {
+   "name": "crc_question",
+   "family": "patience",
+   "setting": [
+    6,
+    14
+   ]
+  },
+  {
+   "name": "crc_question",
+   "family": "entropy",
+   "setting": null
+  },
+  {
+   "name": "crc_question",
+   "family": "learned",
+   "setting": 0.98
+  },
+  {
+   "name": "worst_task",
+   "family": "fixed",
+   "setting": 31
+  },
+  {
+   "name": "worst_task",
+   "family": "threshold",
+   "setting": null
+  },
+  {
+   "name": "worst_task",
+   "family": "patience",
+   "setting": [
+    6,
+    14
+   ]
+  },
+  {
+   "name": "worst_task",
+   "family": "entropy",
+   "setting": null
+  },
+  {
+   "name": "worst_task",
+   "family": "learned",
+   "setting": 0.995
+  },
+  {
+   "name": "default",
+   "family": "patience+threshold",
+   "setting": [
+    3,
+    0.95,
+    14
+   ]
+  },
+  {
+   "name": "gate_strict_0.995",
+   "family": "learned",
+   "setting": 0.995
+  },
+  {
+   "name": "gate_risk_control_fine",
+   "family": "learned",
+   "setting": 0.9815
+  },
+  {
+   "name": "gate_no_familiar_disagreement",
+   "family": "learned",
+   "setting": 0.986
+  },
+  {
+   "name": "gate_left_out_21_of_22",
+   "family": "learned",
+   "setting": 0.98
+  },
+  {
+   "name": "gate_left_out_all_22",
+   "family": "learned",
+   "setting": 0.9855
+  }
+ ],
+ "analyses": {
+  "main": [
+   "the learned gate against the tuned fixed layer, in agreement (98% interval)",
+   "the quick fix against the matched-depth baseline (98% interval)",
+   "the gate refit against the quick fix (98% interval)",
+   "head adaptation against the matched-depth baseline (98% interval)",
+   "the sparse gate against the threshold rule at the threshold rule's predicted time (98% interval)"
+  ],
+  "exploratory": [
+   "the entropy rule and the cutoff methods (entropy_cutoffs.py)",
+   "the gate on a fine grid and at equal depth (sims/equal_depth.py)",
+   "the setting picked on left-out tasks (sims/pick_strict.py)",
+   "the gate ladder (gate_ladder.py)",
+   "the sparse gate's other comparisons (sims/sparse_gate.py, sims/equal_latency.py)",
+   "pooled head retraining and the label budget (sims/h4_*.py)",
+   "the threshold and entropy rules with few checks and with no familiar disagreement (sims/sparse_simple.py, sims/same_criterion.py), and the threshold rule read only after attention layers (sims/attention_checks.py)",
+   "the split of disagreements by who is correct",
+   "the gate, threshold and entropy rules tuned on tasks the exit heads had not seen (sims/unseen_gate.py): whether each agrees on at least 99%, and the gate against the threshold rule"
+  ],
+  "stay_on_development": [
+   "every speedup (timing tunes nothing)",
+   "the shallowest setting that reaches 99% on new tasks (chosen on them)",
+   "the gate at the fixed layer's depth (matched on new-task depth)"
+  ]
+ }
+}
